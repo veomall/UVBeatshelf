@@ -1,0 +1,547 @@
+/* BeatShelf - Современный темный интерфейс в стиле Spotify */
+
+/* Основные цвета */
+* {
+    background-color: #121212;
+    color: #ffffff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* Главное окно */
+QMainWindow {
+    background-color: #121212;
+}
+
+/* Боковая панель навигации */
+#sidebar {
+    background-color: #000000;
+    border-right: 1px solid #282828;
+    min-width: 200px;
+    max-width: 250px;
+}
+
+#sidebar QPushButton {
+    background-color: transparent;
+    border: none;
+    text-align: left;
+    padding: 12px 20px;
+    color: #b3b3b3;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#sidebar QPushButton:hover {
+    color: #ffffff;
+    background-color: #282828;
+}
+
+#sidebar QPushButton:checked {
+    color: #ffffff;
+    background-color: #282828;
+    border-left: 3px solid #1db954;
+}
+
+/* Кнопки действий */
+#addTrackButton, #saveButton {
+    background-color: #1db954;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 10px;
+}
+
+#addTrackButton:hover, #saveButton:hover {
+    background-color: #1ed760;
+}
+
+#addTrackButton:pressed, #saveButton:pressed {
+    background-color: #1aa34a;
+}
+
+/* Иконочные кнопки */
+#iconButton {
+    background-color: #1db954;
+    border: none;
+    border-radius: 20px;
+    padding: 8px;
+}
+
+#iconButton:hover {
+    background-color: #1ed760;
+}
+
+#iconButton:pressed {
+    background-color: #1aa34a;
+}
+
+/* Кнопка удаления */
+#deleteButton {
+    background-color: #b91d1d;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#deleteButton:hover {
+    background-color: #d72323;
+}
+
+#deleteButton:pressed {
+    background-color: #a01919;
+}
+
+/* Кнопка закрытия */
+#closeButton {
+    background-color: transparent;
+    color: #b3b3b3;
+    border: 1px solid #404040;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#closeButton:hover {
+    background-color: #282828;
+    color: #ffffff;
+}
+
+/* Основная область контента */
+#contentArea {
+    background-color: #121212;
+}
+
+/* Поле поиска */
+QLineEdit {
+    background-color: #242424;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+QLineEdit:focus {
+    background-color: #2a2a2a;
+    border: 2px solid #ffffff;
+}
+
+/* Таблица треков */
+QTableWidget {
+    background-color: #121212;
+    gridline-color: #282828;
+    border: none;
+    selection-background-color: #282828;
+}
+
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #282828;
+}
+
+QTableWidget::item:hover {
+    background-color: #1a1a1a;
+}
+
+QTableWidget::item:selected {
+    background-color: #282828;
+}
+
+QHeaderView::section {
+    background-color: #121212;
+    color: #b3b3b3;
+    padding: 8px;
+    border: none;
+    border-bottom: 1px solid #282828;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* Плеер-бар внизу */
+#playerBar {
+    background-color: #181818;
+    border-top: 1px solid #282828;
+    min-height: 100px;
+    max-height: 100px;
+}
+
+#playerBar QLabel {
+    color: #ffffff;
+    background-color: transparent;
+}
+
+#playerBar #trackTitle {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#playerBar #trackArtist {
+    font-size: 12px;
+    color: #b3b3b3;
+}
+
+#playerBar #coverLabel {
+    border-radius: 4px;
+    background-color: #282828;
+}
+
+/* Кнопки плеера */
+#playerBar QPushButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 18px;
+    min-width: 36px;
+    max-width: 36px;
+    min-height: 36px;
+    max-height: 36px;
+    color: #b3b3b3;
+}
+
+#playerBar QPushButton:hover {
+    color: #ffffff;
+    background-color: #282828;
+}
+
+#playerBar #playButton {
+    background-color: #ffffff;
+    color: #000000;
+    min-width: 40px;
+    max-width: 40px;
+    min-height: 40px;
+    max-height: 40px;
+    border-radius: 20px;
+}
+
+#playerBar #playButton:hover {
+    background-color: #f0f0f0;
+}
+
+/* Вертикальный слайдер громкости */
+#volumeSlider {
+    background-color: rgba(40, 40, 40, 0.95);
+    border-radius: 8px;
+    padding: 8px 0;
+}
+
+#volumeSlider::groove:vertical {
+    background-color: #4d4d4d;
+    width: 4px;
+    border-radius: 2px;
+}
+
+#volumeSlider::handle:vertical {
+    background-color: #ffffff;
+    width: 12px;
+    height: 12px;
+    margin: 0 -4px;
+    border-radius: 6px;
+}
+
+#volumeSlider::handle:vertical:hover {
+    background-color: #1ed760;
+}
+
+#volumeSlider::sub-page:vertical {
+    background-color: #4d4d4d;
+    border-radius: 2px;
+}
+
+#volumeSlider::add-page:vertical {
+    background-color: #1db954;
+    border-radius: 2px;
+}
+
+/* Горизонтальные слайдеры (прогресс) */
+QSlider::groove:horizontal {
+    border: none;
+    height: 4px;
+    background-color: #4d4d4d;
+    border-radius: 2px;
+}
+
+QSlider::sub-page:horizontal {
+    background-color: #1db954;
+    border-radius: 2px;
+}
+
+QSlider::add-page:horizontal {
+    background-color: #4d4d4d;
+    border-radius: 2px;
+}
+
+QSlider::handle:horizontal {
+    background-color: #ffffff;
+    width: 12px;
+    height: 12px;
+    margin: -4px 0;
+    border-radius: 6px;
+}
+
+QSlider::handle:horizontal:hover {
+    background-color: #1db954;
+}
+
+/* Диалоговые окна */
+QDialog {
+    background-color: #282828;
+}
+
+QDialog QLabel {
+    background-color: transparent;
+    color: #ffffff;
+}
+
+QDialog QPushButton {
+    background-color: #1db954;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-weight: bold;
+    min-width: 100px;
+}
+
+QDialog QPushButton:hover {
+    background-color: #1ed760;
+}
+
+QDialog QPushButton:pressed {
+    background-color: #1aa34a;
+}
+
+QDialog QPushButton[text="Отмена"],
+QDialog QPushButton[text="Cancel"] {
+    background-color: #535353;
+}
+
+QDialog QPushButton[text="Отмена"]:hover,
+QDialog QPushButton[text="Cancel"]:hover {
+    background-color: #6a6a6a;
+}
+
+/* Списки */
+QListWidget {
+    background-color: #181818;
+    border: none;
+    border-radius: 8px;
+}
+
+QListWidget::item {
+    padding: 12px;
+    border-bottom: 1px solid #282828;
+}
+
+QListWidget::item:hover {
+    background-color: #282828;
+}
+
+QListWidget::item:selected {
+    background-color: #3e3e3e;
+}
+
+/* Скроллбары */
+QScrollBar:vertical {
+    background-color: #121212;
+    width: 12px;
+    border: none;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #535353;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #6a6a6a;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background-color: #121212;
+    height: 12px;
+    border: none;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #535353;
+    border-radius: 6px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #6a6a6a;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+/* Вкладки */
+QTabWidget::pane {
+    border: none;
+    background-color: #121212;
+}
+
+QTabBar::tab {
+    background-color: transparent;
+    color: #b3b3b3;
+    padding: 10px 20px;
+    border: none;
+}
+
+QTabBar::tab:selected {
+    color: #ffffff;
+    border-bottom: 2px solid #1db954;
+}
+
+QTabBar::tab:hover {
+    color: #ffffff;
+}
+
+/* Текстовые поля */
+QTextEdit, QPlainTextEdit {
+    background-color: #242424;
+    border: 1px solid #404040;
+    border-radius: 4px;
+    padding: 8px;
+    color: #ffffff;
+}
+
+QTextEdit:focus, QPlainTextEdit:focus {
+    border: 1px solid #1db954;
+}
+
+/* Заголовки */
+QLabel#pageTitle {
+    font-size: 32px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: transparent;
+    padding: 20px 0;
+}
+
+QLabel#sectionTitle {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: transparent;
+    padding: 10px 0;
+}
+
+/* Виджеты треков */
+#trackItem {
+    background-color: transparent;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+#trackItem:hover {
+    background-color: #282828;
+}
+
+#playTrackButton {
+    background-color: #1db954;
+    color: #000000;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#playTrackButton:hover {
+    background-color: #1ed760;
+}
+
+/* Панель информации о треке */
+#trackInfoPanel {
+    background-color: #121212;
+    border-left: 1px solid #282828;
+}
+
+/* Карточки альбомов */
+#albumCard {
+    background-color: #181818;
+    border-radius: 8px;
+}
+
+#albumCard:hover {
+    background-color: #282828;
+}
+
+/* Карточки */
+.card {
+    background-color: #181818;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.card:hover {
+    background-color: #282828;
+}
+
+/* SpinBox */
+QSpinBox {
+    background-color: #242424;
+    border: 1px solid #404040;
+    border-radius: 4px;
+    padding: 8px;
+    color: #ffffff;
+}
+
+QSpinBox:focus {
+    border: 1px solid #1db954;
+}
+
+QSpinBox::up-button, QSpinBox::down-button {
+    background-color: #404040;
+    border: none;
+    width: 20px;
+}
+
+QSpinBox::up-button:hover, QSpinBox::down-button:hover {
+    background-color: #535353;
+}
+
+/* ComboBox */
+QComboBox {
+    background-color: #242424;
+    border: 1px solid #404040;
+    border-radius: 4px;
+    padding: 8px;
+    color: #ffffff;
+}
+
+QComboBox:focus {
+    border: 1px solid #1db954;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 30px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #b3b3b3;
+    margin-right: 8px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #242424;
+    border: 1px solid #404040;
+    selection-background-color: #1db954;
+    color: #ffffff;
+}
+
